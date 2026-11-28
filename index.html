@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Shop Sales & Transaction Analytics</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#182230;--muted:#667085;--blue:#2589e8;--blue2:#d9ecff;--line:#e7ebf0;--orange:#d98245;--shadow:0 5px 22px rgba(16,24,40,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#151b26,#283a50);color:white;padding:28px max(24px,calc((100% - 1400px)/2));}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f0b47c;font-weight:800}
+h1{font-size:clamp(27px,4vw,42px);margin:8px 0 5px;letter-spacing:-.04em}.sub{color:#cbd5e1;margin:0}.period{font-size:13px;color:#e7c6a8;border:1px solid #627084;border-radius:99px;padding:8px 13px}
+main{max-width:1400px;margin:26px auto;padding:0 22px 42px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px;flex-wrap:wrap}.section-title h2{margin:0;font-size:20px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.kpi{padding:18px 20px}.kpi .label{font-size:12px;color:var(--muted);font-weight:650}.kpi .value{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.04em;margin-top:7px}.kpi .note{font-size:11px;color:#98a2b3;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{padding:17px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.card h3{font-size:15px;margin:0 0 3px}.hint{font-size:11px;color:var(--muted);margin-bottom:12px}
+.chart{width:100%;height:245px;display:block;overflow:visible}.chart.tall{height:285px}.axis{stroke:#e9edf2;stroke-width:1}.axis-text{fill:#7b8794;font-size:10px}.bar{fill:var(--blue)}.line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dot{fill:var(--blue);stroke:white;stroke-width:2}.area{fill:#dceeff;opacity:.7}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #d5dce5;background:white;color:#475467;border-radius:99px;padding:7px 12px;font-size:12px;cursor:pointer}.filter.active{background:#e8f3ff;border-color:#8fc5fa;color:#1265ae;font-weight:700}
+.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.insight{padding:15px;border-radius:12px;background:#f8fafc;border:1px solid var(--line)}.insight b{display:block;font-size:14px;margin-bottom:5px}.insight span{font-size:12px;color:var(--muted);line-height:1.5}
+footer{max-width:1400px;margin:auto;padding:0 22px 30px;color:#8a94a3;font-size:11px}
+.downloads{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;background:#1e6fb9;color:white;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700}.btn.secondary{background:white;color:#344054;border:1px solid #d0d5dd}
+@media(max-width:900px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-grid{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:0 12px 30px}.kpis{gap:8px}.kpi{padding:13px}.card{padding:13px}.chart{height:220px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="eyebrow">Data Analytics · Power BI Report</div><h1>Coffee Shop Sales & Transaction Analytics</h1><p class="sub">Sales performance, product mix and customer transaction patterns</p></div><div class="period">January – June 2023</div></div></header>
+<main>
+<div class="section-title"><div><h2>Executive overview</h2><p>Core performance indicators from the supplied report</p></div><div class="downloads"><a class="btn secondary" href="coffee-shop-sales-and-transaction-analytics.pdf" target="_blank">View source report (PDF)</a><a class="btn" href="Coffee_Shop_Sales_Analytics.pbix" id="pbixLink">Download Power BI file</a></div></div>
+<section class="kpis">
+<div class="kpi"><div class="label">Total Revenue</div><div class="value">698.81K</div><div class="note">Reported total</div></div>
+<div class="kpi"><div class="label">Total Transactions</div><div class="value">149K</div><div class="note">Reported total</div></div>
+<div class="kpi"><div class="label">Items Sold</div><div class="value">214K</div><div class="note">Reported total</div></div>
+<div class="kpi"><div class="label">Average Transaction Value</div><div class="value">4.69</div><div class="note">Reported average</div></div>
+</section>
+<div class="section-title"><div><h2>Sales performance</h2><p>Revenue movement and contribution by store, category and day type</p></div></div>
+<section class="grid">
+<div class="card span-7"><h3>Monthly revenue trend</h3><div class="hint">January to June · values in K</div><svg class="chart" id="monthly"></svg></div>
+<div class="card span-5"><h3>Revenue by store location</h3><div class="hint">Approximate values read from the supplied report · M</div><svg class="chart" id="stores"></svg></div>
+<div class="card span-5"><h3>Revenue by product category</h3><div class="hint">Approximate values read from the supplied report · M</div><svg class="chart tall" id="categories"></svg></div>
+<div class="card span-4"><h3>Weekday vs weekend revenue</h3><div class="hint">Revenue contribution · M</div><svg class="chart tall" id="weekend"></svg></div>
+<div class="card span-3"><h3>Transactions by time of day</h3><div class="hint">Transactions · K</div><svg class="chart tall" id="dayparts"></svg></div>
+</section>
+<div class="section-title"><div><h2>Time & transaction analysis</h2><p>Explore hourly activity and day-of-week patterns</p></div><div class="filters" id="weekdayFilters"></div></div>
+<section class="grid">
+<div class="card span-6"><h3>Total transactions by hour</h3><div class="hint">Hourly transaction volume · K</div><svg class="chart tall" id="hourTransactions"></svg></div>
+<div class="card span-6"><h3>Total revenue by hour</h3><div class="hint">Hourly revenue · K</div><svg class="chart tall" id="hourRevenue"></svg></div>
+<div class="card span-7"><h3>Transactions by day of week</h3><div class="hint">Select a day above to highlight it</div><svg class="chart" id="weekdays"></svg></div>
+<div class="card span-5"><h3>Average transaction value by time of day</h3><div class="hint">Reported average value</div><svg class="chart" id="atv"></svg></div>
+</section>
+<div class="section-title"><div><h2>Key observations</h2><p>Directly observable patterns in the supplied two-page report</p></div></div>
+<section class="insight-grid">
+<div class="insight"><b>Revenue rises across the period</b><span>Monthly revenue increases from approximately 82K in January to 166K in June, with a small dip in February.</span></div>
+<div class="insight"><b>Morning is the busiest time band</b><span>The report shows the highest transaction count in the Morning band (46K), followed by Early Morning (36K).</span></div>
+<div class="insight"><b>Coffee leads category revenue</b><span>Coffee contributes approximately 0.27M, followed by Tea at approximately 0.20M.</span></div>
+</section>
+</main>
+<footer>Source: user-provided “Coffee shop sales and Transaction Analytics” report (2 pages). Values are reproduced from visible chart labels; values marked approximate were read from rounded chart labels. This page is a web recreation of the report, not a live Power BI connection.</footer>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs={},parent){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(parent)parent.appendChild(n);return n}
+function txt(svg,x,y,s,anchor="middle"){const t=el("text",{x,y,"text-anchor":anchor,class:"axis-text"},svg);t.textContent=s;return t}
+function prep(id){const s=document.getElementById(id);s.innerHTML="";s.setAttribute("viewBox","0 0 600 260");return s}
+function barChart(id,labels,values,opts={}){const s=prep(id),w=600,h=260,left=opts.left||42,right=16,top=14,bottom=opts.bottom||42;const max=opts.max||Math.max(...values)*1.18,plotH=h-top-bottom,plotW=w-left-right;for(let i=0;i<=4;i++){let y=top+plotH*i/4;el("line",{x1:left,y1:y,x2:w-right,y2:y,class:"axis"},s);txt(s,left-8,y+3,(max*(1-i/4)).toFixed(opts.decimals??0),"end")}let step=plotW/values.length,bw=Math.min(opts.barWidth||38,step*.62);values.forEach((v,i)=>{let bh=v/max*plotH,x=left+i*step+(step-bw)/2,y=top+plotH-bh;el("rect",{x,y,width:bw,height:bh,rx:3,class:"bar",opacity:opts.highlight===i?1:.88},s);txt(s,x+bw/2,y-6,opts.valueFmt?opts.valueFmt(v):String(v));txt(s,x+bw/2,h-15,labels[i])})}
+function lineChart(id,labels,values,opts={}){const s=prep(id),w=600,h=260,left=42,right=16,top=18,bottom=42,plotH=h-top-bottom,plotW=w-left-right,max=opts.max||Math.max(...values)*1.15;for(let i=0;i<=4;i++){let y=top+plotH*i/4;el("line",{x1:left,y1:y,x2:w-right,y2:y,class:"axis"},s);txt(s,left-8,y+3,(max*(1-i/4)).toFixed(0),"end")}let pts=values.map((v,i)=>[left+i*plotW/(values.length-1),top+plotH-v/max*plotH]);el("path",{d:"M"+pts.map(p=>p.join(",")).join(" L"),class:"line"},s);pts.forEach((p,i)=>{el("circle",{cx:p[0],cy:p[1],r:4,class:"dot"},s);txt(s,p[0],p[1]-10,opts.valueFmt?opts.valueFmt(values[i]):String(values[i]));txt(s,p[0],h-15,labels[i])})}
+barChart("stores",["Hell's Kitchen","Astoria","Lower Manhattan"],[.24,.23,.23],{max:.28,decimals:2,valueFmt:v=>v.toFixed(2)+"M",bottom:48,barWidth:65});
+lineChart("monthly",["Jan","Feb","Mar","Apr","May","Jun"],[82,76,99,119,157,166],{max:190,valueFmt:v=>v+"K"});
+barChart("categories",["Coffee","Tea","Bakery","Drinking Choc.","Coffee Beans","Branded","Loose Tea","Flavours","Packaged Choc."],[.27,.20,.08,.07,.04,.01,.01,.01,.004],{max:.31,decimals:2,valueFmt:v=>v.toFixed(2)+"M",bottom:65,barWidth:24});
+barChart("weekend",["Weekday","Weekend"],[.50,.20],{max:.60,decimals:1,valueFmt:v=>v.toFixed(2)+"M",bottom:35,barWidth:70});
+barChart("dayparts",["Early AM","Morning","Afternoon","Evening","Night"],[36,46,26,27,14],{max:52,decimals:0,valueFmt:v=>v+"K",bottom:48,barWidth:40});
+const hours=["6 AM","7 AM","8 AM","9 AM","10 AM","11 AM","12 PM","1 PM","2 PM","3 PM","4 PM","5 PM","6 PM","7 PM","8 PM"];
+const tx=[4.6,13,17.7,17.8,18.5,9,8.7,8.7,8.9,9,9.1,8.7,7.5,6.1,.6];
+const rev=[22,70,83,85,89,46,40,40,41,42,41,40,34,28,6];
+barChart("hourTransactions",hours,tx,{max:21,decimals:0,valueFmt:v=>v.toFixed(1)+"K",bottom:48,barWidth:20});
+lineChart("hourRevenue",hours,rev,{max:105,valueFmt:v=>v+"K"});
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],dayVals=[21.1,21.6,21.2,21.3,21.7,21.7,20.5];
+let selected=-1;function renderDays(){barChart("weekdays",days,dayVals,{max:25,decimals:0,valueFmt:v=>v.toFixed(1)+"K",bottom:42,highlight:selected,barWidth:42})}
+const filters=document.getElementById("weekdayFilters");["All days",...days].forEach((d,i)=>{const b=document.createElement("button");b.className="filter"+(i===0?" active":"");b.textContent=d;b.onclick=()=>{selected=i===0?-1:i-1;[...filters.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");renderDays()};filters.appendChild(b)});
+renderDays();
+barChart("atv",["Early AM","Morning","Afternoon","Evening","Night"],[4.7,4.8,4.6,4.6,4.6],{max:5.5,decimals:0,valueFmt:v=>v.toFixed(1),bottom:48,barWidth:40});
+if(!document.querySelector('a[href="Coffee_Shop_Sales_Analytics.pbix"]')||!fetch){};
+</script>
+<script>
+fetch("Coffee_Shop_Sales_Analytics.pbix",{method:"HEAD"}).then(r=>{if(!r.ok)document.getElementById("pbixLink").style.display="none"}).catch(()=>{document.getElementById("pbixLink").style.display="none"});
+</script>
+</body></html>
